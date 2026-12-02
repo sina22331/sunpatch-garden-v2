@@ -120,22 +120,35 @@ function drawRadish(ctx, crop, stage, x, y, s, ripe) {
     disc(ctx, x, y + 12 * s, 8 * s, crop.fruit);
     return;
   }
-  // Ripe: a fat red root nosing out of the soil, white tip below.
+  // Ripe: a radish root half-buried in the soil — a broad red shoulder
+  // above the ground line, a white tip nosing down, leaves on top.
+  // Wide, not round, so it never reads as a berry.
+  const soilY = y + 8 * s;
   ctx.fillStyle = crop.fruit;
   ctx.beginPath();
-  ctx.moveTo(x - 14 * s, y + 2 * s);
-  ctx.quadraticCurveTo(x - 15 * s, y + 18 * s, x, y + 24 * s);
-  ctx.quadraticCurveTo(x + 15 * s, y + 18 * s, x + 14 * s, y + 2 * s);
+  ctx.moveTo(x - 22 * s, soilY);
+  ctx.quadraticCurveTo(x - 22 * s, y - 6 * s, x, y - 6 * s);
+  ctx.quadraticCurveTo(x + 22 * s, y - 6 * s, x + 22 * s, soilY);
   ctx.closePath();
   ctx.fill();
+  // White root tip below the ground line.
   ctx.fillStyle = '#fff2f0';
   ctx.beginPath();
-  ctx.moveTo(x - 5 * s, y + 18 * s);
-  ctx.quadraticCurveTo(x, y + 25 * s, x + 5 * s, y + 18 * s);
+  ctx.moveTo(x - 6 * s, soilY);
+  ctx.lineTo(x + 6 * s, soilY);
+  ctx.quadraticCurveTo(x + 3 * s, y + 20 * s, x, y + 22 * s);
+  ctx.quadraticCurveTo(x - 3 * s, y + 20 * s, x - 6 * s, soilY);
   ctx.closePath();
   ctx.fill();
-  disc(ctx, x - 6 * s, y + 8 * s, 2.4 * s, '#ff8a80');
-  disc(ctx, x + 5 * s, y + 12 * s, 2 * s, '#ff8a80');
+  // Ground line, so the shoulder reads as half-buried, not floating.
+  ctx.strokeStyle = 'rgba(90, 60, 30, 0.5)';
+  ctx.lineWidth = 2 * s;
+  ctx.beginPath();
+  ctx.moveTo(x - 25 * s, soilY + 1 * s);
+  ctx.lineTo(x + 25 * s, soilY + 1 * s);
+  ctx.stroke();
+  disc(ctx, x - 9 * s, y - 2 * s, 2.4 * s, '#ff8a80');
+  disc(ctx, x + 8 * s, y + 1 * s, 2 * s, '#ff8a80');
 }
 
 function drawBerry(ctx, crop, stage, x, y, s, ripe) {
@@ -247,11 +260,13 @@ function drawPumpkin(ctx, crop, stage, x, y, s, ripe) {
 export function drawCrop(ctx, crop, stage, x, y, size, nowMs) {
   const s = size / 100;
   if (stage === 1) {
-    drawSeedRow(ctx, x, y, s);
+    drawSeedRow(ctx, x, y, s * 1.4);
     return;
   }
   if (stage === 2) {
-    drawSprout(ctx, x, y, s, crop.leaf);
+    // Seedlings read at thumbnail size: bigger, and a vivid green
+    // against the brown soil instead of the crop's own darker leaf.
+    drawSprout(ctx, x, y, s * 1.4, '#4cbb5d');
     return;
   }
   const ripe = stage === 4;
@@ -300,9 +315,11 @@ function drawCan(ctx, x, y, s) {
   ctx.arc(-16 * s, 2 * s, 9 * s, Math.PI * 0.5, Math.PI * 1.5);
   ctx.stroke();
   ctx.fillStyle = '#7cc4ec';
-  disc(ctx, 29 * s, 3 * s, 2.6 * s, '#7cc4ec');
-  disc(ctx, 32 * s, 10 * s, 2.6 * s, '#7cc4ec');
-  disc(ctx, 26 * s, 11 * s, 2.6 * s, '#7cc4ec');
+  disc(ctx, 29 * s, 3 * s, 3.2 * s, '#7cc4ec');
+  disc(ctx, 32 * s, 10 * s, 3.2 * s, '#7cc4ec');
+  disc(ctx, 26 * s, 11 * s, 3.2 * s, '#7cc4ec');
+  disc(ctx, 35 * s, 19 * s, 3 * s, '#7cc4ec');
+  disc(ctx, 30 * s, 26 * s, 2.6 * s, '#a5d8f5');
   ctx.restore();
 }
 
@@ -417,9 +434,9 @@ export function drawScene(ctx, garden, hoverBed, nowMs) {
       drawCrop(ctx, crop, stage, cx, cy, 125, nowMs);
       // Growth dots: gold for points earned, hollow for points to go.
       const dotY = py + BED - 12;
-      const startX = cx - ((crop.need - 1) * 9) / 2;
+      const startX = cx - ((crop.need - 1) * 10) / 2;
       for (let dot = 0; dot < crop.need; dot += 1) {
-        disc(ctx, startX + dot * 9, dotY, 3, dot < bed.points ? '#ffd94d' : 'rgba(255, 255, 255, 0.45)');
+        disc(ctx, startX + dot * 10, dotY, 4, dot < bed.points ? '#ffd94d' : 'rgba(255, 255, 255, 0.45)');
       }
       ctx.fillStyle = '#fff8e6';
       ctx.font = 'bold 13px sans-serif';
@@ -448,7 +465,7 @@ export function drawScene(ctx, garden, hoverBed, nowMs) {
       ctx.lineWidth = 3;
       rr(ctx, px + 2, py + 2, BED - 4, BED - 4, 14);
       ctx.stroke();
-      if (garden.tool === 'water') drawCan(ctx, cx, py - 8, 1.15);
+      if (garden.tool === 'water') drawCan(ctx, cx, py - 8, 1.7);
     }
   }
 
