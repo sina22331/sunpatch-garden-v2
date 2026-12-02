@@ -253,6 +253,21 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  /* Tall enough to hold the day button and the goal line on screen:
+     the panels above them scroll inside .sidebar-scroll instead. */
+  height: calc(100vh - 112px);
+}
+
+/* The panels scroll inside the sidebar, so the day button and the goal
+   line stay pinned at the bottom of the first screen. */
+.sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
 }
 
 .panel {
