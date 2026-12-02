@@ -1,0 +1,392 @@
+/* garden.css — Sunpatch Garden v2's palette: warm cream paper, leaf green,
+   soil brown, and a gold coin. Soft shadows, round corners, and small
+   animations for the toast, the settlement banner and the floating coins.
+   No webfonts, no images, nothing fetched. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f6efe0;
+  color: #3a2f22;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 15px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 20px;
+  background: linear-gradient(#fffdf6, #fffaf0);
+  border-bottom: 3px solid #d9c9a3;
+  box-shadow: 0 2px 10px rgba(90, 70, 40, 0.08);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #4c8a3a;
+  letter-spacing: 0.5px;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #7a6a52;
+}
+
+.calendar { flex: 1; }
+
+.season-strip {
+  display: flex;
+  gap: 8px;
+}
+
+.season-chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: #efe6d0;
+  color: #8a7a5e;
+  font-weight: bold;
+  border: 2px solid transparent;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.season-chip.current {
+  background: #fff;
+  color: #3a2f22;
+  border-color: var(--season-color, #69b455);
+  box-shadow: 0 2px 8px rgba(90, 70, 40, 0.18);
+}
+
+.season-dots { display: flex; gap: 3px; }
+
+.season-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d8cbb0;
+  display: inline-block;
+}
+
+.season-dots i.done { background: var(--season-color, #69b455); }
+
+.calendar p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #7a6a52;
+}
+
+.wallet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #8a6a1d;
+}
+
+.coin-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe98a, #f2b705 70%);
+  border: 2px solid #d99e06;
+  box-shadow: 0 1px 3px rgba(138, 106, 29, 0.4);
+}
+
+.wallet-label { font-size: 14px; color: #7a6a52; }
+
+.mute-btn {
+  margin-left: 8px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  border: 2px solid #d9c9a3;
+  background: #f1e8d2;
+  font-size: 13px;
+  color: #3a2f22;
+  cursor: pointer;
+}
+
+.mute-btn.muted { opacity: 0.6; }
+
+.coin-float {
+  position: absolute;
+  right: 6px;
+  top: -6px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #b8860b;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  animation: coin-rise 1.2s ease-out forwards;
+}
+
+@keyframes coin-rise {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-26px); }
+}
+
+/* The toast: one line of instant feedback under the top bar. */
+.toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: rgba(58, 47, 34, 0.92);
+  color: #fff8e6;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 30;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.good { background: rgba(60, 122, 48, 0.94); }
+.toast.warn { background: rgba(150, 90, 20, 0.94); }
+
+/* The settlement banner: what the night brought, shown every morning. */
+.settle-bar {
+  position: fixed;
+  top: 112px;
+  left: 50%;
+  transform: translate(-50%, -10px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: #fffaf0;
+  border: 2px solid #e8a13a;
+  box-shadow: 0 6px 20px rgba(90, 70, 40, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 25;
+}
+
+.settle-bar.show { opacity: 1; transform: translate(-50%, 0); }
+
+.settle-title { font-weight: bold; color: #8a6a1d; white-space: nowrap; }
+
+.settle-text {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #3a2f22;
+}
+
+/* The goal banner: the garden's little celebration. */
+.goal-banner {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.94);
+  padding: 18px 28px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffe98a, #f2b705);
+  color: #6b4e00;
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(138, 106, 29, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 40;
+}
+
+.goal-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+.layout {
+  display: flex;
+  gap: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 16px 16px;
+}
+
+.garden-panel { flex: 0 0 720px; }
+
+#gardenCanvas {
+  display: block;
+  width: 720px;
+  height: 560px;
+  border-radius: 16px;
+  border: 3px solid #d9c9a3;
+  box-shadow: 0 6px 18px rgba(90, 70, 40, 0.18);
+  cursor: pointer;
+  background: #cfe8b4;
+}
+
+.weather-line, .hint-line {
+  margin: 8px 2px 0;
+  font-size: 14px;
+}
+
+.weather-line { color: #4a6a8a; font-weight: bold; }
+
+.hint-line {
+  color: #5c6e35;
+  background: #eef4dc;
+  border-left: 4px solid #8fb84f;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.sidebar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel {
+  background: #fffaf0;
+  border: 2px solid #e3d5b3;
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 6px rgba(90, 70, 40, 0.06);
+}
+
+.panel h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #4c8a3a;
+}
+
+.hand-panel h2 { font-size: 17px; color: #3a2f22; }
+.hand-panel p { margin: 0; font-size: 13px; color: #7a6a52; }
+
+.tool-row {
+  display: flex;
+  gap: 8px;
+}
+
+.tool-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  background: #f1e8d2;
+  border: 2px solid #d9c9a3;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #3a2f22;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.tool-btn svg { width: 26px; height: 26px; }
+
+.tool-btn.active {
+  background: #dff0cd;
+  border-color: #4c8a3a;
+  box-shadow: 0 2px 8px rgba(76, 138, 58, 0.35);
+}
+
+.tool-btn:hover { border-color: #4c8a3a; }
+.tool-btn:active { transform: scale(0.96); }
+
+.shop-row, .harvest-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.shop-name { font-weight: bold; min-width: 52px; }
+.shop-blurb { flex: 1; font-size: 12.5px; color: #7a6a52; }
+
+.buy-btn, .sell-btn, #sellAllBtn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 2px solid #4c8a3a;
+  background: #4c8a3a;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.buy-btn:hover, .sell-btn:hover, #sellAllBtn:hover { background: #3f7a33; }
+
+.buy-btn:disabled, .sell-btn:disabled, #sellAllBtn:disabled {
+  background: #c9c0ab;
+  border-color: #c9c0ab;
+  cursor: default;
+}
+
+.stock-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.stock-chip {
+  padding: 4px 10px;
+  border-radius: 16px;
+  border: 2px solid #d9c9a3;
+  background: #f1e8d2;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.stock-chip.selected {
+  background: #dff0cd;
+  border-color: #4c8a3a;
+  font-weight: bold;
+}
+
+.harvest-row span { flex: 1; font-size: 13.5px; }
+
+.basket-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #d9c9a3;
+  font-size: 13.5px;
+  font-weight: bold;
+}
+
+.end-day {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(#f0aa45, #e8a13a);
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(209, 141, 38, 0.4);
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.end-day:hover { filter: brightness(1.06); }
+.end-day:active { transform: scale(0.98); }
+
+.goal-line { margin: 0 2px; font-size: 13px; color: #7a6a52; }
+
+.log-panel ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #5c4f3a;
+}
+
+.log-panel li { margin: 2px 0; }
