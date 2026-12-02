@@ -125,8 +125,14 @@ function playOpening(play) {
  */
 export function stageScene(name, play) {
   if (name === 'growth') {
-    // Day 3, spring: young plants at several stages, one bed ripe, beds
-    // spread over all three rows so no row stands empty.
+    // Day 3, spring: every bed planted, young plants at several stages,
+    // one ripe strawberry standing, and a seed left in hand. The
+    // sunflower and pumpkin wait for other scenes: with 20 starting
+    // coins and two radishes sold, every coin is needed to fill the
+    // beds, so day 3 sows radish throughout (the day-1 tomato is the
+    // second crop in the frame). The basket reads empty here — the
+    // coins it held paid for the seeds — but the cover and harvest
+    // shots show a full basket.
     play.sowAt(0, 'radish');
     play.sowAt(1, 'radish');
     play.sowAt(2, 'tomato');
@@ -134,24 +140,33 @@ export function stageScene(name, play) {
     play.sowAt(3, 'strawberry');
     soakAll(play);
     play.endDay({ weather: 'sunny' });
-    buyWhenShort(play, 'sunflower');
-    play.sowAt(4, 'sunflower');
     buyWhenShort(play, 'radish');
     play.sowAt(8, 'radish');
     soakAll(play);
     play.endDay({ weather: 'sunny' });
-    // Day 3 morning: pick only the radishes, sell them, and sow again,
-    // so the frame holds sprouts, growing plants and one ripe strawberry.
+    // Day 3 morning: sell the two ripe radishes, then spend the coins
+    // filling every bed with radish and keep one seed in hand.
     reapKind(play, 'radish');
     play.sellAll();
-    buyWhenShort(play, 'pumpkin');
-    play.sowAt(0, 'pumpkin');
-    buyWhenShort(play, 'tomato');
-    play.sowAt(1, 'tomato');
+    buyWhenShort(play, 'radish');
+    play.sowAt(0, 'radish');
+    buyWhenShort(play, 'radish');
+    play.sowAt(1, 'radish');
+    buyWhenShort(play, 'radish');
+    play.sowAt(4, 'radish');
+    buyWhenShort(play, 'radish');
+    play.sowAt(5, 'radish');
     buyWhenShort(play, 'radish');
     play.sowAt(6, 'radish');
     buyWhenShort(play, 'radish');
+    play.sowAt(7, 'radish');
+    buyWhenShort(play, 'radish');
     play.sowAt(9, 'radish');
+    buyWhenShort(play, 'radish');
+    play.sowAt(10, 'radish');
+    buyWhenShort(play, 'radish');
+    play.sowAt(11, 'radish');
+    buyWhenShort(play, 'radish');
     soakAll(play);
     play.pickTool('water');
     return;
